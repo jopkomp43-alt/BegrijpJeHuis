@@ -1,0 +1,12 @@
+# BegrijpJeHuis
+
+> BegrijpJeHuis helpt woningeigenaren hun huis te begrijpen: 3D scan, inmeten, bestellen en klusbemiddeling.
+
+## Diensten
+- 3D scan: je woning digitaal in beeld
+- Inmeten: nauwkeurige maten in cm
+- Bestellen: materialen op maat
+- Klusbemiddeling: de juiste specialist voor je klus
+
+## Website
+- https://begrijpjehuis.nl/
