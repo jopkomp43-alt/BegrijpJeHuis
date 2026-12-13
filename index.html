@@ -3,49 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BegrijpJeHuis | 3D scan, inmeten, bestellen en klusbemiddeling</title>
-<meta name="description" content="BegrijpJeHuis helpt je je woning te begrijpen: 3D scan, nauwkeurig inmeten, materialen bestellen en klusbemiddeling met de juiste specialist.">
+<title>BegrijpJeHuis (B.J.H.) | Begrijp je woning</title>
+<meta name="description" content="BegrijpJeHuis legt je woning uit: inmeten, uitleg over verwarming, meterkast en zonnepanelen, tochttest en een persoonlijk Woninghandboek.">
 <link rel="canonical" href="https://begrijpjehuis.nl/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="BegrijpJeHuis | 3D scan, inmeten, bestellen en klusbemiddeling">
-<meta property="og:description" content="Begrijp je huis: 3D scan, inmeten, bestellen en klusbemiddeling.">
-<meta property="og:url" content="https://begrijpjehuis.nl/">
-<meta property="og:image" content="https://begrijpjehuis.nl/logo.jpg">
-<link rel="icon" href="logo.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"BegrijpJeHuis","url":"https://begrijpjehuis.nl/","logo":"https://begrijpjehuis.nl/logo.jpg","description":"3D scan, inmeten, bestellen en klusbemiddeling voor woningeigenaren."}
-</script>
 <style>
-:root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B}
+:root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B;--ink:#0f1f4d;--line:#e2e8f0}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--navy)}
-header{background:#fff;padding:12px 24px;border-bottom:1px solid #e2e8f0}
-header img{height:90px;width:auto;display:block}
-main{max-width:960px;margin:0 auto;padding:48px 24px}
-h1{font-size:2.2rem;margin:0 0 12px}
-p{font-size:1.1rem;line-height:1.6}
-.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;padding:14px 28px;border-radius:8px;text-decoration:none;margin-top:16px}
-.diensten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
-.kaart{background:#fff;border-radius:12px;padding:20px;border:1px solid #e2e8f0}
-footer{background:var(--navy);color:#fff;text-align:center;padding:24px;margin-top:48px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:1.2rem}
+.nav nav{display:flex;align-items:center;gap:20px}
+.nav nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:inherit}
+.lang{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:#fff;color:var(--navy);font-weight:700;padding:5px 12px;cursor:pointer}
+.lang button.on{background:var(--navy);color:#fff}
+.hero{background:var(--navy);color:#fff;padding:80px 0 90px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:0 0 16px;font-weight:900}
+.hero h1 span{color:var(--amber)}
+.hero p{font-size:1.2rem;max-width:620px}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+section{padding:64px 0}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--navy);margin:0 0 8px;font-weight:900}
+.sub{margin:0 0 32px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.card .ic{font-size:2rem}
+.card h3{margin:8px 0 6px;color:var(--navy)}
+.card p{margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);font-weight:900;display:grid;place-items:center}
+.price.pop{border:3px solid var(--amber)}
+.price .p{font-size:1.8rem;font-weight:900;color:var(--navy)}
+.price ul{padding-left:18px;margin:12px 0 0}
+.tag{position:absolute;top:-14px;right:16px;background:var(--amber);color:var(--navy);font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:999px}
+.check{background:var(--amber);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.check h2{margin:0}
+.check form{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea{font:inherit;padding:13px 14px;border-radius:10px;border:2px solid var(--line);width:100%}
+.check input{width:180px;border-color:#fff}
+.check .btn{background:var(--navy);color:#fff}
+form.contact{display:grid;gap:12px;max-width:560px}
+.note{font-size:.9rem}
+footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
+@media(max-width:640px){.nav nav a{display:none}}
 </style>
 </head>
 <body>
-<header>
-<a href="/"><img src="logo.jpg" alt="BegrijpJeHuis – 3D scan, inmeten, bestellen, klusbemiddeling"></a>
-</header>
-<main>
-<h1>Begrijp je huis</h1>
-<p>Wij helpen je je woning te begrijpen: van 3D scan en inmeten tot bestellen en klusbemiddeling.</p>
-<a class="btn" href="#contact">Neem contact op</a>
-<div class="diensten">
-<div class="kaart"><h2>3D scan</h2><p>Je woning digitaal in beeld.</p></div>
-<div class="kaart"><h2>Inmeten</h2><p>Nauwkeurige maten in cm.</p></div>
-<div class="kaart"><h2>Bestellen</h2><p>Materialen op maat.</p></div>
-<div class="kaart"><h2>Klusbemiddeling</h2><p>De juiste specialist.</p></div>
-</div>
-<section id="contact"><h2>Contact</h2><p>Binnenkort beschikbaar.</p></section>
-</main>
-<footer>&copy; BegrijpJeHuis</footer>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 16 17 4l14 12v14H3z" fill="#1E3A8A"/><rect x="13" y="19" width="8" height="11" rx="1" fill="#F59E0B"/></svg>BegrijpJeHuis</a>
+<nav>
+<a href="#diensten" data-nl="Diensten" data-en="Services">Diensten</a>
+<a href="#werkwijze" data-nl="Werkwijze" data-en="How it works">Werkwijze</a>
+<a href="#pakketten" data-nl="Pakketten" data-en="Packages">Pakketten</a>
+<a href="#verhaal" data-nl="Ons verhaal" data-en="Our story">Ons verhaal</a>
+<a href="#contact">Contact</a>
+<div class="lang"><button id="bnl" class="on" onclick="setLang('nl')">NL</button><button id="ben" onclick="setLang('en')">EN</button></div>
+</nav></div></header>
+
+<div id="top" class="hero"><div class="wrap">
+<h1 data-nl="Begrijp je <span>huis.</span><br>Eén bezoek." data-en="Understand your <span>home.</span><br>One visit.">Begrijp je <span>huis.</span><br>Eén bezoek.</h1>
+<p data-nl="Wij komen langs, meten je woning in en leggen uit hoe alles werkt: verwarming, meterkast, zonnepanelen en ventilatie. Je krijgt je eigen Woninghandboek mee." data-en="We visit, measure your home and explain how everything works: heating, meter cupboard, solar panels and ventilation. You get your own Home Manual.">Wij komen langs, meten je woning in en leggen uit hoe alles werkt: verwarming, meterkast, zonnepanelen en ventilatie. Je krijgt je eigen Woninghandboek mee.</p>
+<a class="btn" href="#contact" data-nl="Plan een bezoek" data-en="Book a visit">Plan een bezoek</a>
+</div></div>
+
+<section id="diensten"><div class="wrap">
+<h2 data-nl="Hoezo BegrijpJeHuis?" data-en="Why BegrijpJeHuis?">Hoezo BegrijpJeHuis?</h2>
+<p class="sub" data-nl="Geen adviesbureau, wel duidelijke uitleg in gewone taal." data-en="Not an advisory firm, just clear explanations in plain language.">Geen adviesbureau, wel duidelijke uitleg in gewone taal.</p>
+<div class="grid">
+<div class="card"><div class="ic">📐</div><h3 data-nl="Inmeten" data-en="Measuring">Inmeten</h3><p data-nl="Alle ruimtes nauwkeurig opgemeten, met een onderhoudskalender erbij." data-en="Every room accurately measured, with a maintenance calendar.">Alle ruimtes nauwkeurig opgemeten, met een onderhoudskalender erbij.</p></div>
+<div class="card"><div class="ic">🔥</div><h3 data-nl="Installaties uitgelegd" data-en="Installations explained">Installaties uitgelegd</h3><p data-nl="Cv bijvullen en ontluchten, vloerverwarming naast radiatoren, meterkast, zonnepanelen en ventilatie." data-en="Topping up and bleeding the heating, underfloor heating next to radiators, meter cupboard, solar panels and ventilation.">Cv bijvullen en ontluchten, vloerverwarming naast radiatoren, meterkast, zonnepanelen en ventilatie.</p></div>
+<div class="card"><div class="ic">💨</div><h3 data-nl="Tochttest" data-en="Draught test">Tochttest</h3><p data-nl="Met een rookpen laten we zien waar ramen en deuren tochten of lekken." data-en="With a smoke pen we show where windows and doors draught or leak.">Met een rookpen laten we zien waar ramen en deuren tochten of lekken.</p></div>
+<div class="card"><div class="ic">📘</div><h3 data-nl="Woninghandboek" data-en="Home Manual">Woninghandboek</h3><p data-nl="Een persoonlijke PDF met meterstanden, leeftijd van je cv-ketel, onderhoud en energiespaartips." data-en="A personal PDF with meter readings, boiler age, maintenance and energy-saving tips.">Een persoonlijke PDF met meterstanden, leeftijd van je cv-ketel, onderhoud en energiespaartips.</p></div>
+<div class="card"><div class="ic">🛠️</div><h3 data-nl="Vakmensen vinden" data-en="Finding tradespeople">Vakmensen vinden</h3><p data-nl="Bel ons en we helpen je aan de juiste vakman voor jouw klus." data-en="Call us and we help you find the right tradesperson for your job.">Bel ons en we helpen je aan de juiste vakman voor jouw klus.</p></div>
+<div class="card"><div class="ic">🪵</div><h3 data-nl="Houtonderhoud" data-en="Wood maintenance">Houtonderhoud</h3><p data-nl="Uitleg over onderhoud van houten onderdelen, specifiek voor jouw woning." data-en="Guidance on maintaining the wooden parts of your specific home.">Uitleg over onderhoud van houten onderdelen, specifiek voor jouw woning.</p></div>
+</div></div></section>
+
+<section id="werkwijze" class="alt"><div class="wrap">
+<h2 data-nl="Zo werkt het" data-en="How it works">Zo werkt het</h2>
+<p class="sub" data-nl="Van aanvraag tot handboek in vier stappen." data-en="From request to manual in four steps.">Van aanvraag tot handboek in vier stappen.</p>
+<ol class="steps">
+<li data-nl="Je plant een bezoek via het formulier of telefoon." data-en="You book a visit via the form or phone.">Je plant een bezoek via het formulier of telefoon.</li>
+<li data-nl="We komen langs, meten in en lopen alle installaties met je door." data-en="We visit, measure and walk you through every installation.">We komen langs, meten in en lopen alle installaties met je door.</li>
+<li data-nl="We doen de tochttest en noteren meterstanden en leeftijd van apparaten." data-en="We run the draught test and record meter readings and appliance ages.">We doen de tochttest en noteren meterstanden en leeftijd van apparaten.</li>
+<li data-nl="Je ontvangt je persoonlijke Woninghandboek als PDF." data-en="You receive your personal Home Manual as a PDF.">Je ontvangt je persoonlijke Woninghandboek als PDF.</li>
+</ol></div></section>
+
+<section id="pakketten"><div class="wrap">
+<h2 data-nl="Pakketten" data-en="Packages">Pakketten</h2>
+<p class="sub" data-nl="Richtprijzen, definitieve prijs na overleg." data-en="Indicative prices, final price after consultation.">Richtprijzen, definitieve prijs na overleg.</p>
+<div class="grid">
+<div class="card price"><h3 data-nl="Inmeten" data-en="Measuring only">Inmeten</h3><div class="p">€95 – €125</div><ul><li data-nl="Alle ruimtes opgemeten" data-en="All rooms measured">Alle ruimtes opgemeten</li><li data-nl="Maten overzichtelijk geleverd" data-en="Clear overview of dimensions">Maten overzichtelijk geleverd</li></ul></div>
+<div class="card price pop"><span class="tag" data-nl="Populair" data-en="Popular">Populair</span><h3>Basisbezoek</h3><div class="p">€249 – €299</div><ul><li data-nl="Inmeten en uitleg installaties" data-en="Measuring and installation walkthrough">Inmeten en uitleg installaties</li><li data-nl="Meterkast en meterstanden" data-en="Meter cupboard and readings">Meterkast en meterstanden</li><li data-nl="Woninghandboek (PDF)" data-en="Home Manual (PDF)">Woninghandboek (PDF)</li></ul></div>
+<div class="card price"><h3 data-nl="Uitgebreid bezoek" data-en="Extended visit">Uitgebreid bezoek</h3><div class="p">€349 – €399</div><ul><li data-nl="Alles uit het basisbezoek" data-en="Everything in the basic visit">Alles uit het basisbezoek</li><li data-nl="Tochttest met rookpen" data-en="Draught test with smoke pen">Tochttest met rookpen</li><li data-nl="Energiespaartips per warmtebron" data-en="Energy-saving tips per heat source">Energiespaartips per warmtebron</li></ul></div>
+</div></div></section>
+
+<section id="verhaal" class="alt"><div class="wrap">
+<h2 data-nl="Hoe het ontstond" data-en="How it started">Hoe het ontstond</h2>
+<p data-nl="Veel huiseigenaren wonen jaren in een huis zonder te weten hoe de installaties werken of wat als eerste aandacht nodig heeft. B.J.H. is bedacht om dat in één bezoek op te lossen: geen verkooppraatje, maar uitleg die je zelf kunt gebruiken." data-en="Many homeowners live in a house for years without knowing how the installations work or what needs attention first. B.J.H. was created to fix that in one visit: no sales pitch, just explanations you can use yourself.">Veel huiseigenaren wonen jaren in een huis zonder te weten hoe de installaties werken of wat als eerste aandacht nodig heeft. B.J.H. is bedacht om dat in één bezoek op te lossen: geen verkooppraatje, maar uitleg die je zelf kunt gebruiken.</p>
+<p data-nl="Deze website is gebouwd als eenvoudige statische pagina (HTML, CSS en een beetje JavaScript), gehost via GitHub Pages op begrijpjehuis.nl." data-en="This website is built as a simple static page (HTML, CSS and a little JavaScript), hosted via GitHub Pages on begrijpjehuis.nl.">Deze website is gebouwd als eenvoudige statische pagina (HTML, CSS en een beetje JavaScript), gehost via GitHub Pages op begrijpjehuis.nl.</p>
+</div></section>
+
+<section><div class="wrap"><div class="check">
+<h2 data-nl="Komen wij ook bij jou langs?" data-en="Do we visit your area?">Komen wij ook bij jou langs?</h2>
+<form onsubmit="return pc(event)"><input id="pcode" placeholder="1234 AB" required><button class="btn" data-nl="Check postcode" data-en="Check postcode">Check postcode</button></form>
+</div><p id="pcres" class="note"></p></div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+<h2>Contact</h2>
+<p class="sub" data-nl="Laat je gegevens achter, we nemen contact op." data-en="Leave your details and we will get back to you.">Laat je gegevens achter, we nemen contact op.</p>
+<form class="contact" onsubmit="return send(event)">
+<input id="n" placeholder="Naam" data-ph-nl="Naam" data-ph-en="Name" required>
+<input id="e" type="email" placeholder="E-mail" required>
+<textarea id="m" rows="4" placeholder="Bericht" data-ph-nl="Bericht" data-ph-en="Message"></textarea>
+<button class="btn" data-nl="Verstuur" data-en="Send">Verstuur</button>
+</form></div></section>
+
+<footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl</div></footer>
+
+<script>
+function setLang(l){
+document.documentElement.lang=l;
+document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
+document.querySelectorAll('[data-ph-'+l+']').forEach(function(el){el.placeholder=el.getAttribute('data-ph-'+l)});
+document.getElementById('bnl').className=l=='nl'?'on':'';
+document.getElementById('ben').className=l=='en'?'on':'';
+try{localStorage.setItem('lang',l)}catch(e){}
+}
+function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document.getElementById('pcres').textContent=l=='en'?'Thanks! Send us your request below and we will confirm if we cover your area.':'Bedankt! Stuur hieronder je aanvraag, dan bevestigen we of we bij jou langskomen.';location.hash='contact';return false}
+function send(ev){ev.preventDefault();var s='Aanvraag via begrijpjehuis.nl';var b=document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:info@begrijpjehuis.nl?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
+var sv='nl';try{sv=localStorage.getItem('lang')||'nl'}catch(e){}
+if(sv=='en')setLang('en');
+</script>
 </body>
 </html>
