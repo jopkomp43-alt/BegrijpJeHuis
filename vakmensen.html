@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vakmensen zoeken in jouw omgeving | BegrijpJeHuis</title>
+<meta name="description" content="Zoek je een vakman voor een klus aan je woning? BegrijpJeHuis bemiddelt en brengt je in contact met een vakman in jouw omgeving.">
+<link rel="icon" type="image/png" sizes="512x512" href="/logo%20google.png">
+<link rel="apple-touch-icon" href="/logo%20google.png">
+<link rel="canonical" href="https://begrijpjehuis.nl/vakmensen.html">
+<style>
+:root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B;--ink:#0f1f4d;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:126px}
+.brand img{height:110px;width:auto;display:block}
+.nav a.back{text-decoration:none;font-weight:700;color:var(--navy)}
+section{padding:56px 0}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--navy);margin:0 0 12px;font-weight:900;line-height:1.15}
+h2{font-size:1.5rem;color:var(--navy);margin:0 0 12px;font-weight:900}
+.lead{font-size:1.15rem;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;color:var(--navy)}
+.card p{margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+input,textarea,select{font:inherit;padding:13px 14px;border-radius:10px;border:2px solid var(--line);width:100%;background:#fff}
+form.contact{display:grid;gap:12px;max-width:560px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
+@media(max-width:640px){.nav{height:100px}.brand img{height:84px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="/"><img src="/logo.jpg" alt="BegrijpJeHuis"></a>
+<a class="back" href="/">← Terug naar home</a>
+</div></header>
+
+<section><div class="wrap">
+<h1>Vakmensen zoeken in jouw omgeving</h1>
+<p class="lead">Heb je een klus aan je woning en weet je niet welke vakman je moet bellen? Vertel ons wat je nodig hebt. Wij bemiddelen en brengen je in contact met een vakman in jouw omgeving.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Zo werkt het</h2>
+<div class="grid">
+<div class="card"><h3>1. Je vertelt de klus</h3><p>Vul het formulier in met je woonplaats, postcode en wat er moet gebeuren.</p></div>
+<div class="card"><h3>2. Wij zoeken mee</h3><p>Wij kijken welke vakman bij jouw klus en in jouw omgeving past.</p></div>
+<div class="card"><h3>3. Wij brengen je in contact</h3><p>Je wordt in contact gebracht met de vakman, zodat je samen verder kunt.</p></div>
+</div>
+</div></section>
+
+<section id="aanvraag"><div class="wrap">
+<h2>Vraag een vakman aan</h2>
+<form class="contact" onsubmit="return sendV(event)">
+<input id="n" placeholder="Naam" required>
+<input id="e" type="email" placeholder="E-mail" required>
+<input id="z" placeholder="Postcode (1234 AB)" required>
+<input id="w" placeholder="Woonplaats" required>
+<select id="k" required>
+<option value="">Soort klus</option>
+<option>Cv en verwarming</option>
+<option>Loodgieter</option>
+<option>Elektra</option>
+<option>Dak</option>
+<option>Schilderwerk</option>
+<option>Hout en timmerwerk</option>
+<option>Zonnepanelen</option>
+<option>Ventilatie</option>
+<option>Anders</option>
+</select>
+<textarea id="m" rows="5" placeholder="Wat moet er gebeuren?"></textarea>
+<button class="btn">Verstuur aanvraag</button>
+</form>
+</div></section>
+
+<footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl</div></footer>
+
+<script>
+function sendV(ev){ev.preventDefault();var k=document.getElementById('k').value,z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Vakman gezocht: '+k+' - '+z+' '+w;var b='Soort klus: '+k+'\nPostcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:info@begrijpjehuis.nl?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
+</script>
+</body>
+</html>
