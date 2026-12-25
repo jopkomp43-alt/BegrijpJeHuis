@@ -16,6 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"BegrijpJeHuis","alternateName":"B.J.H.","url":"https://begrijpjehuis.nl/","logo":"https://begrijpjehuis.nl/logo.jpg","image":"https://begrijpjehuis.nl/banner.jpg","description":"Woninguitleg aan huis: inmeten, installaties uitleg, tochttest en Woninghandboek."}
 </script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
 :root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B;--ink:#0f1f4d;--line:#e2e8f0}
 *{box-sizing:border-box}
@@ -27,6 +28,7 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid 
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:176px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:1.2rem}
 .brand img{height:160px;width:auto;display:block}
+.brand model-viewer{width:200px;height:160px;display:block;--poster-color:transparent;background:transparent;touch-action:pan-y}
 .nav nav{display:flex;align-items:center;gap:20px}
 .nav nav a{text-decoration:none;font-weight:600;font-size:.95rem}
 .lang{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
@@ -60,7 +62,7 @@ input,textarea{font:inherit;padding:13px 14px;border-radius:10px;border:2px soli
 form.contact{display:grid;gap:12px;max-width:560px}
 .note{font-size:.85rem;opacity:.7}
 footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
-@media(max-width:640px){.nav nav a{display:none}.nav{height:126px}.brand img{height:110px}}
+@media(max-width:640px){.nav nav a{display:none}.nav{height:126px}.brand img{height:110px}.brand model-viewer{width:140px;height:110px}}
 .slider{position:relative;overflow:hidden;color:#fff;background:var(--navy)}
 .slides{display:flex;transition:transform .7s ease}
 .slide{min-width:100%;padding:70px 0 100px}
@@ -79,7 +81,7 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="/"><img src="logo.jpg" alt="BegrijpJeHuis"></a>
+<a class="brand" href="/"><model-viewer src="logo.glb" poster="logo.jpg" alt="BegrijpJeHuis" auto-rotate rotation-per-second="25deg" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" environment-image="neutral"></model-viewer></a>
 <nav>
 <a href="#diensten" data-nl="Diensten" data-en="Services">Diensten</a>
 <a href="#werkwijze" data-nl="Werkwijze" data-en="How it works">Werkwijze</a>
