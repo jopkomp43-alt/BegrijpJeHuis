@@ -1,0 +1,47 @@
+<style>
+#ck-banner{position:fixed;inset:auto 0 0 0;background:#fff;color:#222;box-shadow:0 -4px 20px rgba(0,0,0,.2);padding:20px;z-index:9999;font-family:sans-serif;display:none}
+#ck-banner h3{margin:0 0 8px}
+#ck-banner button{padding:10px 16px;margin:6px 6px 0 0;border:0;border-radius:6px;cursor:pointer;font-size:14px}
+.ck-all{background:#1a7f37;color:#fff}.ck-none{background:#ddd}.ck-save{background:#0b5ed7;color:#fff}
+#ck-details{display:none;margin-top:10px}
+#ck-details label{display:block;margin:8px 0}
+#ck-details small{display:block;color:#666;margin-left:24px}
+</style>
+
+<div id="ck-banner">
+  <h3>Cookies op B.J.H</h3>
+  <p>Wij gebruiken cookies om de site te laten werken, het gebruik te meten en inhoud te tonen. Kies zelf welke je toestaat. Meer info in onze <a href="/cookieverklaring">cookieverklaring</a>.</p>
+  <button class="ck-all" onclick="ckSet(true)">Alles accepteren</button>
+  <button class="ck-none" onclick="ckSet(false)">Alles weigeren</button>
+  <button onclick="document.getElementById('ck-details').style.display='block'">Instellingen</button>
+  <div id="ck-details">
+    <label><input type="checkbox" checked disabled> <b>Noodzakelijk</b>
+      <small>Sessie, beveiliging, opslaan van je cookiekeuze. Altijd aan.</small></label>
+    <label><input type="checkbox" id="ck-func"> <b>Functioneel</b>
+      <small>Onthouden van taal, voorkeuren, ingevulde formulieren.</small></label>
+    <label><input type="checkbox" id="ck-ana"> <b>Analytisch</b>
+      <small>Google Analytics, Search Console, heatmaps: meten bezoekersgedrag.</small></label>
+    <label><input type="checkbox" id="ck-mkt"> <b>Marketing</b>
+      <small>Google Ads, Meta Pixel, TikTok Pixel: advertenties en retargeting.</small></label>
+    <label><input type="checkbox" id="ck-soc"> <b>Social media en embeds</b>
+      <small>YouTube, TikTok, Instagram, Facebook, Google Maps.</small></label>
+    <button class="ck-save" onclick="ckSave()">Keuze opslaan</button>
+  </div>
+</div>
+
+<script>
+function ckGet(){try{return JSON.parse(localStorage.getItem('ck-consent'))}catch(e){return null}}
+function ckStore(c){c.date=Date.now();localStorage.setItem('ck-consent',JSON.stringify(c));
+  document.cookie='ck_consent=1; max-age=31536000; path=/; SameSite=Lax';
+  document.getElementById('ck-banner').style.display='none';ckLoad(c)}
+function ckSet(v){ckStore({func:v,ana:v,mkt:v,soc:v})}
+function ckSave(){ckStore({func:ck('ck-func'),ana:ck('ck-ana'),mkt:ck('ck-mkt'),soc:ck('ck-soc')})}
+function ck(id){return document.getElementById(id).checked}
+function ckLoad(c){
+  if(c.ana){/* Plak hier je Google Analytics-code */}
+  if(c.mkt){/* Plak hier Meta Pixel / Google Ads / TikTok Pixel */}
+  if(c.soc){document.querySelectorAll('[data-ck-src]').forEach(function(el){el.src=el.dataset.ckSrc})}
+}
+(function(){var c=ckGet();
+  if(c&&Date.now()-c.date<31536000000){ckLoad(c)}else{document.getElementById('ck-banner').style.display='block'}})();
+</script>
