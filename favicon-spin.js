@@ -2,12 +2,10 @@
   var link=document.querySelector('link[rel="icon"]');
   if(!link)return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var src=link.href,S=64,c=document.createElement('canvas');
+  var SPIN_MS=5000,IDLE_MS=30000,S=64;
+  var src=link.href,c=document.createElement('canvas');
   c.width=c.height=S;
-  var x=c.getContext('2d'),img=new Image(),a=0,t=null;
-  img.onload=function(){start();document.addEventListener('visibilitychange',function(){document.hidden?stop():start()})};
-  img.onerror=function(){link.href=src};
-  img.src=src;
+  var x=c.getContext('2d'),img=new Image(),a=0,t=null,stopT=null,idleT=null,ready=false;
   function frame(){
     a+=Math.PI/18;
     var w=Math.max(Math.abs(Math.cos(a)),0.08)*S;
@@ -17,6 +15,28 @@
     link.removeAttribute('sizes');
     link.href=c.toDataURL('image/png');
   }
-  function start(){if(!t)t=setInterval(frame,80)}
-  function stop(){clearInterval(t);t=null;link.href=src}
+  function stop(){clearInterval(t);t=null;clearTimeout(stopT);link.href=src}
+  function spin(){
+    if(!ready||t)return;
+    t=setInterval(frame,80);
+    stopT=setTimeout(stop,SPIN_MS);
+  }
+  function armIdle(){
+    clearTimeout(idleT);
+    idleT=setTimeout(function(){spin();armIdle()},IDLE_MS);
+  }
+  function activity(){
+    if(t)stop();
+    armIdle();
+  }
+  img.onload=function(){
+    ready=true;
+    spin();
+    armIdle();
+    ['mousemove','keydown','scroll','touchstart','click'].forEach(function(e){
+      window.addEventListener(e,activity,{passive:true});
+    });
+  };
+  img.onerror=function(){link.href=src};
+  img.src=src;
 })();
