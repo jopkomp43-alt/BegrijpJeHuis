@@ -25,16 +25,12 @@
     clearTimeout(idleT);
     idleT=setTimeout(function(){spin();armIdle()},IDLE_MS);
   }
-  function activity(){
-    if(t)stop();
-    armIdle();
-  }
   img.onload=function(){
     ready=true;
     spin();
     armIdle();
     ['mousemove','keydown','scroll','touchstart','click'].forEach(function(e){
-      window.addEventListener(e,activity,{passive:true});
+      window.addEventListener(e,armIdle,{passive:true});
     });
   };
   img.onerror=function(){link.href=src};
