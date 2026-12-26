@@ -157,7 +157,7 @@ document.getElementById('ben').className=l=='en'?'on':'';
 try{localStorage.setItem('lang',l)}catch(e){}
 }
 function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document.getElementById('pcres').textContent=l=='en'?'Thanks! Send us your request below and we will confirm if we cover your area.':'Bedankt! Stuur hieronder je aanvraag, dan bevestigen we of we bij jou langskomen.';var z=document.getElementById('z');if(z)z.value=document.getElementById('pcode').value;location.hash='contact';return false}
-function send(ev){ev.preventDefault();var z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Aanvraag via begrijpjehuis.nl - '+z+' '+w;var b='Postcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:info@begrijpjehuis.nl?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
+function send(ev){ev.preventDefault();var z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Aanvraag via begrijpjehuis.nl - '+z+' '+w;var b='Postcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:begrijpjehuis.nl@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
 var sv='nl';try{sv=localStorage.getItem('lang')||(navigator.language&&navigator.language.indexOf('nl')!==0?'en':'nl')}catch(e){}
 if(sv=='en')setLang('en');
 (function(){var s=document.getElementById('slides'),d=document.querySelectorAll('.dots button'),n=d.length,i=0,t;
