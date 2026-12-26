@@ -79,7 +79,9 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 </form>
 </div></section>
 
-<footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl</div></footer>
+<footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl<br><a href="/privacyverklaring">Privacyverklaring</a> | <a href="/cookieverklaring">Cookieverklaring</a> | <a href="/disclaimer">Disclaimer</a>
+<!-- Zet hieronder zichtbaar zodra beschikbaar: KVK: [nummer] | BTW: [nummer] | Adres: [straat en huisnummer, postcode en plaats] | Telefoon: [nummer] -->
+</div></footer>
 
 <script>
 function sendV(ev){ev.preventDefault();var k=document.getElementById('k').value,z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Vakman gezocht: '+k+' - '+z+' '+w;var b='Soort klus: '+k+'\nPostcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:info@begrijpjehuis.nl?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
