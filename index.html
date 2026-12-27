@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BegrijpJeHuis (B.J.H.) | Begrijp je woning</title>
-<meta name="description" content="BegrijpJeHuis legt je woning uit: inmeten, uitleg over verwarming, meterkast en zonnepanelen, tochttest en een persoonlijk Woninghandboek.">
+<meta name="description" content="BegrijpJeHuis meet je woning handmatig in en doet op aanvraag een tochttest met wierook. Je krijgt een duidelijk rapport met alle maten.">
 <link rel="icon" type="image/png" sizes="512x512" href="/logo%20google.png">
 <link rel="apple-touch-icon" href="/logo%20google.png">
 <script src="/favicon-spin.js" defer></script>
 <link rel="canonical" href="https://begrijpjehuis.nl/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BegrijpJeHuis (B.J.H.)">
-<meta property="og:description" content="Begrijp je woning. Eén bezoek, duidelijke uitleg, een eigen Woninghandboek.">
+<meta property="og:description" content="Begrijp je woning. Inmeten en tochttest aan huis, met een duidelijk rapport.">
 <meta property="og:image" content="https://begrijpjehuis.nl/banner%20zonder%20achtergrond.png">
 <meta property="og:url" content="https://begrijpjehuis.nl/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"BegrijpJeHuis","alternateName":"B.J.H.","url":"https://begrijpjehuis.nl/","logo":"https://begrijpjehuis.nl/logo.jpg","image":"https://begrijpjehuis.nl/banner%20zonder%20achtergrond.png","description":"Woninguitleg aan huis: inmeten, installaties uitleg, tochttest en Woninghandboek."}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"BegrijpJeHuis","alternateName":"B.J.H.","url":"https://begrijpjehuis.nl/","logo":"https://begrijpjehuis.nl/logo.jpg","image":"https://begrijpjehuis.nl/banner%20zonder%20achtergrond.png","description":"Woning inmeten aan huis en tochttest, met een rapport van alle maten."}
 </script>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
@@ -65,21 +65,10 @@ form.contact{display:grid;gap:12px;max-width:560px}
 footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 @media(max-width:640px){.nav nav a{display:none}.nav{height:126px}.brand img{height:110px}.brand model-viewer{width:140px;height:110px}}
 .slider{position:relative;overflow:hidden;color:#fff;background:var(--navy)}
-.slides{display:flex;transition:transform .7s ease}
+.slides{display:flex}
 .slide{min-width:100%;padding:70px 0 100px}
-.slide .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
-.slide h1,.slide h2.big{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin:0 0 16px;font-weight:900;color:#fff}
-.slide h1 span,.slide h2.big span{color:var(--amber)}
-.slide p{font-size:1.2rem;max-width:560px;margin:0 0 8px}
-.slide .art{font-size:min(13rem,28vw);text-align:center;line-height:1}
-.s1{background:linear-gradient(135deg,#1E3A8A,#2f56c4)}.s2{background:linear-gradient(135deg,#17306f,#1E3A8A 60%,#3b6fd8)}.s3{background:linear-gradient(135deg,#1E3A8A,#0f2461)}.s4{background:linear-gradient(135deg,#0f2461,#1E3A8A 55%,#b87a0a)}
-.s5{display:flex;align-items:center;justify-content:center;padding:24px 24px 56px;min-height:260px;background:linear-gradient(135deg,#1E3A8A,#2f56c4)}
+.s5{display:flex;align-items:center;justify-content:center;padding:24px 24px 24px;min-height:260px;background:linear-gradient(135deg,#1E3A8A,#2f56c4)}
 .s5 img{display:block;max-width:100%;max-height:340px;width:auto;height:auto;filter:drop-shadow(0 0 3px rgba(255,255,255,.85)) drop-shadow(0 0 14px rgba(255,255,255,.35))}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:1.6rem;z-index:2;cursor:pointer}
-.prev{left:14px}.next{right:14px}
-.dots{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2}
-.dots button{width:12px;height:12px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0;cursor:pointer}
-.dots button.on{background:var(--amber);width:32px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -88,7 +77,6 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 <nav>
 <a href="#diensten" data-nl="Diensten" data-en="Services">Diensten</a>
 <a href="#werkwijze" data-nl="Werkwijze" data-en="How it works">Werkwijze</a>
-<a href="/vakmensen.html" data-nl="Vakmensen" data-en="Tradespeople">Vakmensen</a>
 <a href="#verhaal" data-nl="Ons verhaal" data-en="Our story">Ons verhaal</a>
 <a href="#contact">Contact</a>
 <div class="lang"><button id="bnl" class="on" onclick="setLang('nl')">NL</button><button id="ben" onclick="setLang('en')">EN</button></div>
@@ -96,11 +84,7 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 
 <div id="top" class="slider"><div class="slides" id="slides">
 <div class="slide s5"><img src="/banner%20zonder%20achtergrond.png" alt="B.J.H. begrijp je huis"></div>
-<div class="slide s1"><div class="wrap"><div><h1 data-nl="Begrijp je <span>huis.</span><br>Eén bezoek." data-en="Understand your <span>home.</span><br>One visit.">Begrijp je <span>huis.</span><br>Eén bezoek.</h1><p data-nl="Wij komen langs, meten je woning in en leggen uit hoe alles werkt. Je krijgt je eigen Woninghandboek mee." data-en="We visit, measure your home and explain how everything works. You get your own Home Manual.">Wij komen langs, meten je woning in en leggen uit hoe alles werkt. Je krijgt je eigen Woninghandboek mee.</p><a class="btn" href="#contact" data-nl="Plan een bezoek" data-en="Book a visit">Plan een bezoek</a></div><div class="art">🏠</div></div></div>
-<div class="slide s2"><div class="wrap"><div><h2 class="big" data-nl="Snap je <span>installaties.</span>" data-en="Understand your <span>installations.</span>">Snap je <span>installaties.</span></h2><p data-nl="Cv bijvullen en ontluchten, vloerverwarming, meterkast, zonnepanelen en ventilatie. Stap voor stap uitgelegd." data-en="Heating top-up and bleeding, underfloor heating, meter cupboard, solar panels and ventilation. Explained step by step.">Cv bijvullen en ontluchten, vloerverwarming, meterkast, zonnepanelen en ventilatie. Stap voor stap uitgelegd.</p><a class="btn" href="#diensten" data-nl="Bekijk diensten" data-en="View services">Bekijk diensten</a></div><div class="art">🔥</div></div></div>
-<div class="slide s3"><div class="wrap"><div><h2 class="big" data-nl="Zie waar het <span>tocht.</span>" data-en="See where it <span>leaks.</span>">Zie waar het <span>tocht.</span></h2><p data-nl="Met een brandend wierookstokje maken we luchtstromen zichtbaar bij ramen en deuren. Zo zie je waar je energie verliest, en je huis ruikt er nog lekker van ook." data-en="With a burning incense stick we make air flows visible at windows and doors. You see where you lose energy, and your home smells nice too.">Met een brandend wierookstokje maken we luchtstromen zichtbaar bij ramen en deuren. Zo zie je waar je energie verliest, en je huis ruikt er nog lekker van ook.</p><a class="btn" href="#diensten" data-nl="Bekijk diensten" data-en="View services">Bekijk diensten</a></div><div class="art">💨</div></div></div>
-<div class="slide s4"><div class="wrap"><div><h2 class="big" data-nl="Je eigen <span>Woninghandboek.</span>" data-en="Your own <span>Home Manual.</span>">Je eigen <span>Woninghandboek.</span></h2><p data-nl="Meterstanden, leeftijd van je cv-ketel, onderhoud en tips in één persoonlijke PDF. Altijd bij de hand." data-en="Meter readings, boiler age, maintenance and tips in one personal PDF. Always at hand.">Meterstanden, leeftijd van je cv-ketel, onderhoud en tips in één persoonlijke PDF. Altijd bij de hand.</p><a class="btn" href="#werkwijze" data-nl="Zo werkt het" data-en="How it works">Zo werkt het</a></div><div class="art">📘</div></div></div>
-</div><button class="arrow prev" aria-label="Vorige">‹</button><button class="arrow next" aria-label="Volgende">›</button><div class="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button></div></div>
+</div></div>
 
 <section id="diensten"><div class="wrap">
 <h2 data-nl="Diensten" data-en="Services">Diensten</h2>
@@ -112,17 +96,17 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 
 <section id="werkwijze" class="alt"><div class="wrap">
 <h2 data-nl="Zo werkt het" data-en="How it works">Zo werkt het</h2>
-<p class="sub" data-nl="Van aanvraag tot handboek in vier stappen." data-en="From request to manual in four steps.">Van aanvraag tot handboek in vier stappen.</p>
+<p class="sub" data-nl="Van aanvraag tot rapport in vier stappen." data-en="From request to report in four steps.">Van aanvraag tot rapport in vier stappen.</p>
 <ol class="steps">
 <li data-nl="Je plant een bezoek via het formulier of telefoon." data-en="You book a visit via the form or phone.">Je plant een bezoek via het formulier of telefoon.</li>
-<li data-nl="We komen langs, meten handmatig in en lopen alle installaties met je door." data-en="We visit, measure by hand and walk you through every installation.">We komen langs, meten handmatig in en lopen alle installaties met je door.</li>
-<li data-nl="Bij het pakket met tochttest doen we de tochttest met wierook en noteren we meterstanden en leeftijd van apparaten." data-en="With the draught test package we run the test with incense and record meter readings and appliance ages.">Bij het pakket met tochttest doen we de tochttest met wierook en noteren we meterstanden en leeftijd van apparaten.</li>
-<li data-nl="Je ontvangt je persoonlijke Woninghandboek als PDF." data-en="You receive your personal Home Manual as a PDF.">Je ontvangt je persoonlijke Woninghandboek als PDF.</li>
+<li data-nl="We komen langs en meten alle ruimtes en ramen handmatig in." data-en="We visit and measure all rooms and windows by hand.">We komen langs en meten alle ruimtes en ramen handmatig in.</li>
+<li data-nl="Bij het pakket met tochttest doen we de tochttest met wierook." data-en="With the draught test package we run the test with incense.">Bij het pakket met tochttest doen we de tochttest met wierook.</li>
+<li data-nl="Je ontvangt je rapport met alle maten en, bij de tochttest, de tochtplekken." data-en="You receive your report with all dimensions and, with the draught test, the draught spots.">Je ontvangt je rapport met alle maten en, bij de tochttest, de tochtplekken.</li>
 </ol></div></section>
 
 <section id="verhaal"><div class="wrap">
 <h2 data-nl="Hoe het ontstond" data-en="How it started">Hoe het ontstond</h2>
-<p data-nl="Veel huiseigenaren wonen jaren in een huis zonder te weten hoe de installaties werken of wat als eerste aandacht nodig heeft. B.J.H. is bedacht om dat in één bezoek op te lossen: geen verkooppraatje, maar uitleg die je zelf kunt gebruiken." data-en="Many homeowners live in a house for years without knowing how the installations work or what needs attention first. B.J.H. was created to fix that in one visit: no sales pitch, just explanations you can use yourself.">Veel huiseigenaren wonen jaren in een huis zonder te weten hoe de installaties werken of wat als eerste aandacht nodig heeft. B.J.H. is bedacht om dat in één bezoek op te lossen: geen verkooppraatje, maar uitleg die je zelf kunt gebruiken.</p>
+<p data-nl="Veel huiseigenaren wonen jaren in een huis zonder te weten wat de precieze maten zijn of waar het tocht. B.J.H. is bedacht om dat in één bezoek helder te maken: geen verkooppraatje, maar duidelijke informatie die je zelf kunt gebruiken." data-en="Many homeowners live in a house for years without knowing its exact dimensions or where it leaks air. B.J.H. was created to make that clear in one visit: no sales pitch, just clear information you can use yourself.">Veel huiseigenaren wonen jaren in een huis zonder te weten wat de precieze maten zijn of waar het tocht. B.J.H. is bedacht om dat in één bezoek helder te maken: geen verkooppraatje, maar duidelijke informatie die je zelf kunt gebruiken.</p>
 <p data-nl="Deze website is gebouwd als eenvoudige statische pagina (HTML, CSS en een beetje JavaScript), gehost via GitHub Pages op begrijpjehuis.nl." data-en="This website is built as a simple static page (HTML, CSS and a little JavaScript), hosted via GitHub Pages on begrijpjehuis.nl.">Deze website is gebouwd als eenvoudige statische pagina (HTML, CSS en een beetje JavaScript), gehost via GitHub Pages op begrijpjehuis.nl.</p>
 </div></section>
 
@@ -160,16 +144,6 @@ function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document
 function send(ev){ev.preventDefault();var z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Aanvraag via begrijpjehuis.nl - '+z+' '+w;var b='Postcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:begrijpjehuis.nl@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
 var sv='nl';try{sv=localStorage.getItem('lang')||(navigator.language&&navigator.language.indexOf('nl')!==0?'en':'nl')}catch(e){}
 if(sv=='en')setLang('en');
-(function(){var s=document.getElementById('slides'),d=document.querySelectorAll('.dots button'),n=d.length,i=0,t;
-function go(k){i=(k+n)%n;s.style.transform='translateX(-'+(i*100)+'%)';d.forEach(function(x,j){x.className=j==i?'on':''})}
-function auto(){clearInterval(t);t=setInterval(function(){go(i+1)},6000)}
-document.querySelector('.prev').onclick=function(){go(i-1);auto()};
-document.querySelector('.next').onclick=function(){go(i+1);auto()};
-d.forEach(function(x,j){x.onclick=function(){go(j);auto()}});
-var sx=0,sl=document.querySelector('.slider');
-sl.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-sl.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(dx<0?i+1:i-1);auto()}});
-auto()})();
 </script>
 
 <style>
