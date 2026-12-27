@@ -17,47 +17,56 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"BegrijpJeHuis","alternateName":"B.J.H.","url":"https://begrijpjehuis.nl/","logo":"https://begrijpjehuis.nl/logo.jpg","image":"https://begrijpjehuis.nl/banner%20zonder%20achtergrond.png","description":"Woning inmeten aan huis en tochttest, met een rapport van alle maten."}
 </script>
+<script>
+function sunDark(){var d=new Date(),r=Math.PI/180,lat=52.22*r,lng=6.89;var n=Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5);var B=2*Math.PI*(n-81)/364;var eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);var dec=23.45*r*Math.sin(B);var c=(Math.sin(-0.833*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec));var H=Math.acos(Math.max(-1,Math.min(1,c)))/r/15;var tr=12-lng/15-eq/60;var h=d.getUTCHours()+d.getUTCMinutes()/60;return h>=tr+H||h<tr-H}
+function curTheme(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}return s==='dark'||s==='light'?s:(sunDark()?'dark':'light')}
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);var b=document.getElementById('tbtn');if(b){b.textContent=t=='dark'?'☀️':'🌙';b.setAttribute('aria-label',t=='dark'?'Lichte modus':'Donkere modus')}}
+function toggleTheme(){var t=document.documentElement.getAttribute('data-theme')=='dark'?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}applyTheme(t)}
+applyTheme(curTheme());
+</script>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
-:root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B;--ink:#0f1f4d;--line:#e2e8f0}
+:root{--bg:#F8FAFC;--navy:#1E3A8A;--amber:#F59E0B;--ink:#0f1f4d;--line:#e2e8f0;--card:#fff;--head:#1E3A8A}
+html[data-theme=dark]{--bg:#0b1220;--ink:#e6ebf7;--line:#26324f;--card:#111b32;--head:#9db9ff;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:176px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);text-decoration:none;font-size:1.2rem}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--head);text-decoration:none;font-size:1.2rem}
 .brand img{height:160px;width:auto;display:block}
 .brand model-viewer{width:200px;height:160px;display:block;--poster-color:transparent;background:transparent;touch-action:pan-y}
 .nav nav{display:flex;align-items:center;gap:20px}
 .nav nav a{text-decoration:none;font-weight:600;font-size:.95rem}
-.lang{display:flex;border:2px solid var(--navy);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:#fff;color:var(--navy);font-weight:700;padding:5px 12px;cursor:pointer}
+.lang{display:flex;border:2px solid var(--head);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:var(--card);color:var(--head);font-weight:700;padding:5px 12px;cursor:pointer}
 .lang button.on{background:var(--navy);color:#fff}
+.tgl{border:2px solid var(--head);background:var(--card);color:var(--head);border-radius:999px;width:42px;height:34px;cursor:pointer;font-size:1rem;line-height:1;padding:0}
 .btn{display:inline-block;background:var(--amber);color:var(--navy);font-weight:800;padding:14px 28px;border-radius:10px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
 .btn:hover{filter:brightness(1.05)}
 section{padding:64px 0}
-h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--navy);margin:0 0 8px;font-weight:900}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);color:var(--head);margin:0 0 8px;font-weight:900}
 .sub{margin:0 0 32px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .card .ic{font-size:2rem}
-.card h3{margin:8px 0 6px;color:var(--navy)}
+.card h3{margin:8px 0 6px;color:var(--head)}
 .card p{margin:0}
-.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);font-weight:900;display:grid;place-items:center}
 .price{position:relative}
 .price.pop{border:3px solid var(--amber)}
-.price .p{font-size:1.8rem;font-weight:900;color:var(--navy)}
+.price .p{font-size:1.8rem;font-weight:900;color:var(--head)}
 .price ul{padding-left:18px;margin:12px 0 0}
 .tag{position:absolute;top:-14px;right:16px;background:var(--amber);color:var(--navy);font-weight:800;font-size:.8rem;padding:3px 12px;border-radius:999px}
 .check{background:var(--amber);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .check h2{margin:0;color:var(--navy)}
 .check form{display:flex;gap:10px;flex-wrap:wrap}
-input,textarea{font:inherit;padding:13px 14px;border-radius:10px;border:2px solid var(--line);width:100%}
+input,textarea{font:inherit;padding:13px 14px;border-radius:10px;border:2px solid var(--line);width:100%;background:var(--card);color:var(--ink)}
 .check input{width:180px;border-color:#fff}
 .check .btn{background:var(--navy);color:#fff}
 form.contact{display:grid;gap:12px;max-width:560px}
@@ -80,6 +89,7 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 <a href="#verhaal" data-nl="Ons verhaal" data-en="Our story">Ons verhaal</a>
 <a href="#contact">Contact</a>
 <div class="lang"><button id="bnl" class="on" onclick="setLang('nl')">NL</button><button id="ben" onclick="setLang('en')">EN</button></div>
+<button id="tbtn" class="tgl" onclick="toggleTheme()" aria-label="Donkere modus">🌙</button>
 </nav></div></header>
 
 <div id="top" class="slider"><div class="slides" id="slides">
@@ -144,13 +154,17 @@ function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document
 function send(ev){ev.preventDefault();var z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Aanvraag via begrijpjehuis.nl - '+z+' '+w;var b='Postcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:begrijpjehuis.nl@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
 var sv='nl';try{sv=localStorage.getItem('lang')||(navigator.language&&navigator.language.indexOf('nl')!==0?'en':'nl')}catch(e){}
 if(sv=='en')setLang('en');
+applyTheme(curTheme());
+setInterval(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(!s)applyTheme(curTheme())},600000);
 </script>
 
 <style>
 #ck-banner{position:fixed;inset:auto 0 0 0;background:#fff;color:#222;box-shadow:0 -4px 20px rgba(0,0,0,.2);padding:20px;z-index:9999;font-family:sans-serif;display:none}
+html[data-theme=dark] #ck-banner{background:#111b32;color:#e6ebf7}
+html[data-theme=dark] #ck-details small{color:#aab4cc}
 #ck-banner h3{margin:0 0 8px}
 #ck-banner button{padding:10px 16px;margin:6px 6px 0 0;border:0;border-radius:6px;cursor:pointer;font-size:14px}
-.ck-all{background:#1a7f37;color:#fff}.ck-none{background:#ddd}.ck-save{background:#0b5ed7;color:#fff}
+.ck-all{background:#1a7f37;color:#fff}.ck-none{background:#ddd;color:#222}.ck-save{background:#0b5ed7;color:#fff}
 #ck-details{display:none;margin-top:10px}
 #ck-details label{display:block;margin:8px 0}
 #ck-details small{display:block;color:#666;margin-left:24px}
