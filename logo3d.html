@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Logo Viewer</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <title>Logo | BegrijpJeHuis</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -16,11 +15,19 @@
       align-items: center;
       justify-content: center;
     }
-    model-viewer {
-      width: 100%;
-      max-width: 800px;
-      height: 75vh;
-      --poster-color: transparent;
+    .logo {
+      max-width: 90%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      animation: bjhspin 8s linear infinite;
+    }
+    @keyframes bjhspin {
+      from { transform: perspective(800px) rotateY(0deg); }
+      to { transform: perspective(800px) rotateY(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .logo { animation: none; }
     }
     .hint {
       margin-top: 12px;
@@ -34,22 +41,10 @@
   </style>
 </head>
 <body>
-  <model-viewer
-    src="logo bjh.jpeg¨
-    alt="3D Logo"
-    auto-rotate
-    rotation-per-second="20deg"
-    camera-controls
-    shadow-intensity="1"
-    shadow-softness="0.8"
-    exposure="1.1"
-    environment-image="neutral"
-    ar
-    ar-modes="webxr scene-viewer quick-look">
-  </model-viewer>
+  <img class="logo" src="logo%20bjh.jpeg" alt="BegrijpJeHuis logo">
 
   <div class="hint">
-    Sleep om 360° te draaien • Scroll om te zoomen
+    Het logo draait automatisch
   </div>
 </body>
 </html>
