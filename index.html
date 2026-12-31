@@ -134,21 +134,18 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 
 <section id="contact" class="alt"><div class="wrap">
 <h2>Contact</h2>
-<p class="sub" data-nl="Laat je gegevens achter, we nemen contact op." data-en="Leave your details and we will get back to you.">Laat je gegevens achter, we nemen contact op.</p>
-<form class="contact" onsubmit="return send(event)">
-<input id="n" placeholder="Naam" data-ph-nl="Naam" data-ph-en="Name" required>
-<input id="e" type="email" placeholder="E-mail" required>
-<input id="z" placeholder="Postcode (1234 AB)" data-ph-nl="Postcode (1234 AB)" data-ph-en="Postcode (1234 AB)" required>
-<input id="w" placeholder="Woonplaats" data-ph-nl="Woonplaats" data-ph-en="Town / city" required>
-<textarea id="m" rows="4" placeholder="Bericht" data-ph-nl="Bericht" data-ph-en="Message"></textarea>
-<button class="btn" data-nl="Verstuur" data-en="Send">Verstuur</button>
-</form></div></section>
+<p class="sub" data-nl="Stuur ons een appje, dan plannen we samen een bezoek." data-en="Send us a WhatsApp message and we will plan a visit together.">Stuur ons een appje, dan plannen we samen een bezoek.</p>
+<div id="wa-box"><a id="wa-btn" class="btn" href="#" target="_blank" rel="noopener" style="display:none" onclick="this.href=waLink()" data-nl="Stuur een bericht via WhatsApp" data-en="Message us on WhatsApp">Stuur een bericht via WhatsApp</a><p id="wa-soon" class="note" data-nl="Contact via WhatsApp volgt binnenkort." data-en="Contact via WhatsApp is coming soon.">Contact via WhatsApp volgt binnenkort.</p></div>
+</div></section>
 
 <footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl<br><a href="/privacyverklaring">Privacyverklaring</a> | <a href="/cookieverklaring">Cookieverklaring</a> | <a href="/disclaimer">Disclaimer</a>
 <!-- Zet hieronder zichtbaar zodra beschikbaar: KVK: [nummer] | BTW: [nummer] | Adres: [straat en huisnummer, postcode en plaats] | Telefoon: [nummer] -->
 </div></footer>
 
 <script>
+var WA_NUMBER='';
+function waLink(){var en=document.documentElement.lang=='en';var t=en?'Hello, I would like to book a visit to measure my home.':'Hallo, ik wil graag een afspraak voor het inmeten van mijn woning.';return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t)}
+function initWa(){if(!WA_NUMBER)return;var b=document.getElementById('wa-btn'),s=document.getElementById('wa-soon');if(b){b.style.display='inline-block';b.href=waLink()}if(s)s.style.display='none'}
 function setLang(l){
 document.documentElement.lang=l;
 document.querySelectorAll('[data-'+l+']').forEach(function(el){el.innerHTML=el.getAttribute('data-'+l)});
@@ -157,10 +154,10 @@ document.getElementById('bnl').className=l=='nl'?'on':'';
 document.getElementById('ben').className=l=='en'?'on':'';
 try{localStorage.setItem('lang',l)}catch(e){}
 }
-function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document.getElementById('pcres').textContent=l=='en'?'Thanks! Send us your request below and we will confirm if we cover your area.':'Bedankt! Stuur hieronder je aanvraag, dan bevestigen we of we bij jou langskomen.';var z=document.getElementById('z');if(z)z.value=document.getElementById('pcode').value;location.hash='contact';return false}
-function send(ev){ev.preventDefault();var z=document.getElementById('z').value,w=document.getElementById('w').value;var s='Aanvraag via begrijpjehuis.nl - '+z+' '+w;var b='Postcode: '+z+'\nWoonplaats: '+w+'\n\n'+document.getElementById('m').value+'\n\n'+document.getElementById('n').value+' ('+document.getElementById('e').value+')';location.href='mailto:begrijpjehuis.nl@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return false}
+function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document.getElementById('pcres').textContent=l=='en'?'Thanks! Send us a message via the Contact section and we will confirm if we cover your area.':'Bedankt! Stuur ons een bericht via Contact, dan bevestigen we of we bij jou langskomen.';location.hash='contact';return false}
 var sv='nl';try{sv=localStorage.getItem('lang')||(navigator.language&&navigator.language.indexOf('nl')!==0?'en':'nl')}catch(e){}
 if(sv=='en')setLang('en');
+initWa();
 applyTheme(curTheme());
 setInterval(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(!s)applyTheme(curTheme())},600000);
 </script>
