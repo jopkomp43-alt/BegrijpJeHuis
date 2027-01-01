@@ -88,6 +88,12 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 #wa-float{position:fixed;right:18px;bottom:18px;z-index:9000;width:60px;height:60px;border-radius:50%;background:#25D366;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #wa-float:hover{filter:brightness(1.08)}
 #wa-float svg{width:34px;height:34px;fill:#fff}
+.slots{margin-top:32px;max-width:560px}
+.slots h3{margin:0 0 10px;color:var(--head)}
+.slots select{font:inherit;padding:13px 14px;border-radius:10px;border:2px solid var(--line);width:100%;background:var(--card);color:var(--ink)}
+.times{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{font:inherit;border:2px solid var(--head);background:var(--card);color:var(--head);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
 </style>
 </head>
 <body>
@@ -118,7 +124,7 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 <h2 data-nl="Zo werkt het" data-en="How it works">Zo werkt het</h2>
 <p class="sub" data-nl="Van aanvraag tot rapport in drie stappen." data-en="From request to report in three steps.">Van aanvraag tot rapport in drie stappen.</p>
 <ol class="steps">
-<li data-nl="Je plant een bezoek via het formulier of telefoon." data-en="You book a visit via the form or phone.">Je plant een bezoek via het formulier of telefoon.</li>
+<li data-nl="Je kiest een tijd op de site en bevestigt via WhatsApp." data-en="You pick a time on the site and confirm via WhatsApp.">Je kiest een tijd op de site en bevestigt via WhatsApp.</li>
 <li data-nl="We komen langs en meten alle ruimtes, ramen en deuren handmatig in." data-en="We visit and measure all rooms, windows and doors by hand.">We komen langs en meten alle ruimtes, ramen en deuren handmatig in.</li>
 <li data-nl="Je ontvangt je rapport met alle maten." data-en="You receive your report with all dimensions.">Je ontvangt je rapport met alle maten.</li>
 </ol></div></section>
@@ -138,6 +144,11 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 <h2>Contact</h2>
 <p class="sub" data-nl="Stuur ons een appje, dan plannen we samen een bezoek." data-en="Send us a WhatsApp message and we will plan a visit together.">Stuur ons een appje, dan plannen we samen een bezoek.</p>
 <div id="wa-box"><a id="wa-btn" class="btn" href="#" target="_blank" rel="noopener" style="display:none" onclick="this.href=waLink()" data-nl="Stuur een bericht via WhatsApp" data-en="Message us on WhatsApp">Stuur een bericht via WhatsApp</a><p id="wa-soon" class="note" data-nl="Contact via WhatsApp volgt binnenkort." data-en="Contact via WhatsApp is coming soon.">Contact via WhatsApp volgt binnenkort.</p></div>
+<div class="slots"><h3 data-nl="Kies een moment" data-en="Pick a time">Kies een moment</h3>
+<select id="sday" aria-label="Dag" onchange=""></select>
+<div class="times" id="stimes"></div>
+<a id="slot-btn" class="btn" href="#" target="_blank" rel="noopener" onclick="return slotGo(this)" data-nl="Vraag deze tijd aan via WhatsApp" data-en="Request this time via WhatsApp">Vraag deze tijd aan via WhatsApp</a>
+<p class="note" data-nl="We bevestigen je afspraak in de chat." data-en="We confirm your appointment in the chat.">We bevestigen je afspraak in de chat.</p></div>
 </div></section>
 
 <footer><div class="wrap">&copy; BegrijpJeHuis (B.J.H.) · begrijpjehuis.nl<br><a href="/privacyverklaring">Privacyverklaring</a> | <a href="/cookieverklaring">Cookieverklaring</a> | <a href="/disclaimer">Disclaimer</a>
@@ -148,7 +159,10 @@ footer{background:var(--navy);color:#fff;text-align:center;padding:28px 0}
 
 <script>
 var WA_NUMBER='';
+var SLOTS=[['10:00','12:00'],['12:00','14:00'],['14:00','17:00']];var selT=0;
 function waLink(){var en=document.documentElement.lang=='en';var t=en?'Hello, I would like to book a visit to measure my home.':'Hallo, ik wil graag een afspraak voor het inmeten van mijn woning.';return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t)}
+function slotGo(el){if(!WA_NUMBER)return false;var en=document.documentElement.lang=='en';var s=document.getElementById('sday');var day=s.options[s.selectedIndex].text;var a=SLOTS[selT][0],b=SLOTS[selT][1];var t=en?'Hello, I would like to book a visit to measure my home on '+day+' between '+a+' and '+b+'.':'Hallo, ik wil graag een afspraak inplannen voor het inmeten van mijn woning op '+day+' tussen '+a+' en '+b+'.';el.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t);return true}
+function buildSlots(){var s=document.getElementById('sday');if(!s)return;var l=document.documentElement.lang,loc=l=='en'?'en-GB':'nl-NL';var keep=s.selectedIndex>=0?s.selectedIndex:0;s.innerHTML='';var d=new Date();while(s.options.length<10){d.setDate(d.getDate()+1);var g=d.getDay();if(g>0&&g<6){var o=document.createElement('option');o.text=d.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});o.value=o.text;s.add(o)}}s.selectedIndex=keep;var box=document.getElementById('stimes');box.innerHTML='';SLOTS.forEach(function(x,i){var c=document.createElement('button');c.type='button';c.className='chip'+(i==selT?' on':'');c.textContent=x[0]+' – '+x[1];c.onclick=function(){selT=i;buildSlots()};box.appendChild(c)});var b=document.getElementById('slot-btn');if(b){b.style.opacity=WA_NUMBER?1:.5;b.style.cursor=WA_NUMBER?'pointer':'not-allowed'}}
 function initWa(){if(!WA_NUMBER)return;var b=document.getElementById('wa-btn'),s=document.getElementById('wa-soon'),f=document.getElementById('wa-float');if(b){b.style.display='inline-block';b.href=waLink()}if(f){f.style.display='flex';f.href=waLink()}if(s)s.style.display='none'}
 function setLang(l){
 document.documentElement.lang=l;
@@ -157,10 +171,12 @@ document.querySelectorAll('[data-ph-'+l+']').forEach(function(el){el.placeholder
 document.getElementById('bnl').className=l=='nl'?'on':'';
 document.getElementById('ben').className=l=='en'?'on':'';
 try{localStorage.setItem('lang',l)}catch(e){}
+buildSlots();
 }
 function pc(ev){ev.preventDefault();var l=document.documentElement.lang;document.getElementById('pcres').textContent=l=='en'?'Thanks! Send us a message via the Contact section and we will confirm if we cover your area.':'Bedankt! Stuur ons een bericht via Contact, dan bevestigen we of we bij jou langskomen.';location.hash='contact';return false}
 var sv='nl';try{sv=localStorage.getItem('lang')||(navigator.language&&navigator.language.indexOf('nl')!==0?'en':'nl')}catch(e){}
 if(sv=='en')setLang('en');
+buildSlots();
 initWa();
 applyTheme(curTheme());
 setInterval(function(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(!s)applyTheme(curTheme())},600000);
